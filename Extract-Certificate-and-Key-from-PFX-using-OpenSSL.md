@@ -1,6 +1,4 @@
 
-# Extracting the certificate and keys from a .pfx file
-
 from <https://www.ibm.com/docs/en/arl/9.7?topic=certification-extracting-certificate-keys-from-pfx-file>
 
 
