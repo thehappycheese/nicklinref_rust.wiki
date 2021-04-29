@@ -1,6 +1,3 @@
-
-# Generating a self-signed certificate using OpenSSL
-
 From <https://www.ibm.com/docs/en/api-connect/5.0.x?topic=profiles-generating-self-signed-certificate-using-openssl>
 
 ## Procedure
