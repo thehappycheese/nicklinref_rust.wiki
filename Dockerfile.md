@@ -25,26 +25,39 @@ RUN cargo install --path . --root /home/out/
 
 # resulting binary will be at /home/out/bin/nicklinref
 
+
+# TODO: we will need to check what distro is avaliable in Azure's registry I guess?
 FROM debian:buster-slim
 
-
-
-# sadly, rust will dynamically link to libc and libssl
-#  therefore we need them installed here
+# Sadly, rust will dynamically link to libc and libssl
+#  Statically linking them is a big mission.
+#  Therefore we need them installed here
 #  Further, openssl will trust nothing by default,
 #  the ca-certificates tool is used to fetch and install
-#  root certificates from the big providors.
-#  which is needed to refresh data.
+#  root certificates from the trusted providors.
+#  This is needed so the tool can fetch data from https://mrgis.mainroads.wa.gov.au/
 RUN apt-get update 
-RUN apt-get install -y libssl-dev openssl ca-certificates
+RUN apt-get install -y libssl-dev ca-certificates
 RUN update-ca-certificates
 
+
+# ============== 
+# Lets make a dodgy self-seigned SSL certtificate!
+# This will cause a nasty warning screen when testing in the browser, as it should.
+# TODO: substitute this bit by obtaining a properly issued certificates and getting them in here somehow
+RUN apt-get install -y openssl
 WORKDIR /home/
 RUN mkdir certs
 WORKDIR /home/certs/
-RUN openssl req -new -newkey rsa:4096 -days 365 -nodes -x509 \
+RUN openssl req \
+	-new \
+	-newkey rsa:4096 \
+	-days 365 \
+	-nodes -x509 \
     -subj "/C=AU/ST=WA/L=Perth/O=EngineerNick/CN=localhost" \
-    -keyout decrypted_private.key  -out public.crt
+    -keyout decrypted_private.key  \
+	-out public.crt
+# ============== 
 
 EXPOSE 8080
 ENV NLR_PORT=8080
