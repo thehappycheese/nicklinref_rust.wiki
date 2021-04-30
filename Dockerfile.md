@@ -17,16 +17,10 @@ RUN rm -rf delme
 WORKDIR /home/repo/
 RUN cargo install --path . --root /home/out/
 
-# We cant just do this because we also want to copy out the __static_http folder
-# RUN cargo install \
-# 	--git https://github.com/thehappycheese/nicklinref_rust.git \
-# 	--tag docker_build \
-# 	--root /home/out/
-
 # resulting binary will be at /home/out/bin/nicklinref
 
 
-# TODO: we will need to check what distro is avaliable in Azure's registry I guess?
+# TODO: we will need to check what distro is available in Azure's registry I guess?
 FROM debian:buster-slim
 
 # Sadly, rust will dynamically link to libc and libssl
