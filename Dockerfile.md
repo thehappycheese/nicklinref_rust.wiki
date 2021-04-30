@@ -7,6 +7,7 @@ RUN apt-get install -y libssl-dev pkg-config
 # libssl-dev is a dependency
 # pkg-config is used by the toolchain to locate libssl-dev
 
+# Note: the --branch specified below is actually a tag, referring to a specific commit.
 RUN apt-get install -y git 
 RUN git --work-tree=./repo \
 	clone https://github.com/thehappycheese/nicklinref_rust.git \
