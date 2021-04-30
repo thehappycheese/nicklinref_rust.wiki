@@ -36,8 +36,8 @@ RUN apt-get install -y libssl-dev ca-certificates
 RUN update-ca-certificates
 
 
-# ============== 
-# Lets make a dodgy self-seigned SSL certtificate!
+# ================================================ 
+# Lets make a dodgy self-signed SSL certificate!
 # This will cause a nasty warning screen when testing in the browser, as it should.
 # TODO: substitute this bit by obtaining a properly issued certificates and getting them in here somehow
 RUN apt-get install -y openssl
@@ -52,7 +52,7 @@ RUN openssl req \
     -subj "/C=AU/ST=WA/L=Perth/O=EngineerNick/CN=localhost" \
     -keyout decrypted_private.key  \
 	-out public.crt
-# ============== 
+# ================================================
 
 EXPOSE 8080
 ENV NLR_PORT=8080
@@ -71,7 +71,6 @@ COPY --from=builder /home/repo/__static_http /home/__static_http
 
 WORKDIR /home/
 VOLUME /home/data/
-#COPY ./certs/* /home/certs/
 
 CMD ["./nicklinref"]
 ```
