@@ -49,7 +49,7 @@ RUN openssl req \
 	-newkey rsa:4096 \
 	-days 365 \
 	-nodes -x509 \
-    -subj "/C=AU/ST=WA/L=Perth/O=EngineerNick/CN=localhost" \
+    -subj "/C=AU/ST=WA/L=Perth/O=thehappycheese/CN=localhost" \
     -keyout decrypted_private.key  \
 	-out public.crt
 # ================================================
